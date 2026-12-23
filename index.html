@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5c1020">
+<title>Our Little Universe ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Background music: add your MP3 to the music folder -->
+<audio id="backgroundMusic" loop preload="auto">
+  <source src="music/background-song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="grain"></div>
+
+<header class="topbar">
+  <button class="round-btn" id="homeBtn" aria-label="Home">✿</button>
+  <div class="top-label">A LITTLE WORLD, JUST FOR US</div>
+  <button class="round-btn" id="soundToggle" aria-label="Toggle music">♫</button>
+</header>
+
+<main>
+
+<section class="screen active" id="welcome">
+  <div class="floating lily lily-a">✿</div>
+  <div class="floating star star-a">✦</div>
+
+  <div class="welcome-copy">
+    <p class="eyebrow">A LITTLE RECAP • MADE WITH LOVE</p>
+    <h1>Our little<br><em>universe</em></h1>
+    <p class="intro">
+      A collection of tiny moments, big feelings,<br>
+      and all the magic in between.
+    </p>
+  </div>
+
+  <div class="record-wrap">
+    <div class="record">
+      <div class="grooves"></div>
+      <div class="record-label">
+        <small>THE SOUND OF US</small>
+        <strong id="recordNames">You & Me</strong>
+        <span>♡</span>
+      </div>
+      <div class="record-shine"></div>
+    </div>
+
+    <div class="tonearm">
+      <div class="arm"></div>
+      <div class="needle"></div>
+    </div>
+
+    <div class="record-caption top">our little recap</div>
+    <div class="record-caption bottom">these memories make me smile</div>
+  </div>
+
+  <button class="cream-btn" id="startBtn">
+    Start our recap <span>♡</span>
+  </button>
+
+  <div class="decor-note">lilies, love & a little bit of magic</div>
+</section>
+
+
+<section class="screen" id="surprises">
+  <p class="eyebrow">THREE LITTLE THINGS FROM OUR YEAR</p>
+  <h2>Pick a <em>surprise</em></h2>
+  <p class="screen-sub">I saved a little something in each one.</p>
+
+  <div class="surprise-grid">
+    <button class="surprise" data-go="memories">
+      <span class="surprise-art camera">📸<i>✦</i></span>
+      <b>01 · the memories</b>
+      <small>our favourite moments</small>
+    </button>
+
+    <button class="surprise" data-go="song">
+      <span class="surprise-art cassette">🎞️<i>♫</i></span>
+      <b>02 · our song</b>
+      <small>the one that feels like us</small>
+    </button>
+
+    <button class="surprise" data-go="letter">
+      <span class="surprise-art envelope-icon">💌<i>✧</i></span>
+      <b>03 · a message</b>
+      <small>some words for you</small>
+    </button>
+  </div>
+
+  <div class="opened-count" id="openedCount">0 of 3 opened</div>
+
+  <div class="final-unlock" id="finalUnlock">
+    <div class="unlock-sparkle">✦ ✧ ✦</div>
+    <p class="eyebrow">YOU FOUND THEM ALL</p>
+    <h2>One last little <em>surprise</em></h2>
+    <p class="screen-sub">There's one more memory waiting to be captured...</p>
+    <button class="cream-btn" data-go="final">
+      Open the polaroid camera 📷
+    </button>
+  </div>
+
+  <div class="magic-foot">
+    ✦ &nbsp; a little magic from the wizarding world &nbsp; ✦
+  </div>
+</section>
+
+
+<section class="screen" id="memories">
+  <p class="eyebrow">A MESSAGE FOR YOU · IN PHOTOS</p>
+  <h2>Moments I never<br>want to <em>forget</em></h2>
+  <p class="screen-sub">Tap a photograph to see the words I saved with it.</p>
+
+  <div class="memory-grid" id="memoryGrid"></div>
+
+  <div class="section-flourish">
+    ✿ &nbsp; captured moments, kept forever &nbsp; ✿
+  </div>
+
+  <button class="back-btn" data-back>← Back to surprises</button>
+</section>
+
+
+<section class="screen" id="song">
+  <p class="eyebrow">OUR SONG · OUR LITTLE SOUNDTRACK</p>
+  <h2>Our song of <em>us</em></h2>
+  <p class="screen-sub">
+    A little piece of music that will always feel like home.
+  </p>
+
+  <div class="music-player">
+    <div class="cassette-shell">
+      <div class="cassette-top">
+        <span>♡ MIXTAPE FOR TWO</span>
+        <span>NO. 01</span>
+      </div>
+
+      <div class="youtube-frame">
+        <div id="youtubePlayer"></div>
+        <div class="player-placeholder" id="playerPlaceholder">
+          <span>♫</span>
+          <small>OUR SONG, JUST FOR US</small>
+        </div>
+      </div>
+
+      <div class="cassette-reels">
+        <i></i>
+        <div class="tape-window"></div>
+        <i></i>
+      </div>
+
+      <div class="song-meta">
+        <div>
+          <small>NOW PLAYING</small>
+          <strong id="songTitle">A song for us</strong>
+        </div>
+        <span class="vinyl-heart">♡</span>
+      </div>
+    </div>
+
+    <div class="player-actions">
+      <button class="cream-btn" id="playSong">Play our song ♡</button>
+      <button class="ghost-btn" id="pauseSong">Pause</button>
+    </div>
+
+    <p class="player-status" id="musicStatus">
+      Press play when you're ready. ♡
+    </p>
+  </div>
+
+  <p class="song-foot">A soundtrack for our own little movie. ✧</p>
+  <button class="back-btn" data-back>← Back to surprises</button>
+</section>
+
+
+<section class="screen" id="letter">
+  <p class="eyebrow">A MESSAGE FOR YOU · IN WORDS</p>
+  <h2>Words I <em>meant</em> to say</h2>
+  <p class="screen-sub">A letter, sealed with a little magic.</p>
+
+  <div class="letter-scene">
+    <button class="envelope" id="openLetter" aria-label="Open the letter">
+      <span class="envelope-flap"></span>
+      <span class="seal">L</span>
+      <span class="envelope-front">
+        from my heart<br><small>to yours</small>
+      </span>
+    </button>
+    <p class="tap-hint">tap the envelope to open</p>
+  </div>
+
+  <article class="letter-paper" id="letterPaper">
+    <div class="letter-deco">✿</div>
+    <p class="eyebrow">MY DEAREST YOU</p>
+    <h3>To my favourite person,</h3>
+
+    <p id="letterText">If I could bottle up a feeling and keep it forever, it would be the happiness tucked inside our smallest moments.
+
+You make ordinary days feel a little enchanted. Like finding a secret passage at Hogwarts, like the first bite of our favourite pizza, like seeing lilies bloom when I least expect them.
+
+Thank you for being part of my story. If I could choose again, I'd still save a page for you.
+
+With all my love,</p>
+
+    <p class="signature" id="signature">Yours, always ♡</p>
+  </article>
+
+  <button class="back-btn" data-back>← Back to surprises</button>
+</section>
+
+
+<section class="screen" id="final">
+  <p class="eyebrow">A LAST LITTLE MEMORY · JUST FOR YOU</p>
+  <h2>Our polaroid <em>moments</em></h2>
+  <p class="screen-sub">
+    A tiny camera full of the memories I never want to lose.
+  </p>
+
+  <div class="polaroid-scene">
+    <div class="camera-body">
+      <div class="camera-top">
+        <span class="camera-flash"></span>
+        <span class="camera-brand">OUR LITTLE CAMERA ♡</span>
+        <span class="camera-lens-dot">●</span>
+      </div>
+
+      <div class="camera-view">
+        <div class="polaroid" id="polaroid">
+          <img id="polaroidImage" src="" alt="A favourite memory">
+          <div class="polaroid-caption" id="polaroidCaption">
+            A moment with you ♡
+          </div>
+        </div>
+      </div>
+
+      <div class="camera-controls">
+        <span class="camera-button">●</span>
+        <span class="camera-count" id="polaroidCount">01 / 01</span>
+        <button class="camera-next" id="nextPolaroid" aria-label="Next photograph">
+          ⟶
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <p class="camera-note" id="cameraNote">
+    Every picture is another reason to smile.
+  </p>
+
+  <button class="back-btn" data-back>← Back to surprises</button>
+</section>
+
+</main>
+
+
+<div class="modal" id="photoModal">
+  <div class="modal-card readonly-card">
+    <button class="modal-close" id="closePhoto">×</button>
+    <img id="modalPhoto" alt="Selected memory">
+    <h3 id="modalTitle"></h3>
+    <p id="modalCaption" class="readonly-caption"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  made with <span>♥</span>, moonlight and a little bit of magic
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
